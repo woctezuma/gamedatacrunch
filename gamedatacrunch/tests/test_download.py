@@ -15,7 +15,7 @@ class TestDownloadMethods(unittest.TestCase):
         api_endpoint = gamedatacrunch.get_api_endpoint()
         self.assertEqual(api_endpoint, "/api/steam/catalog")
 
-    @mock.patch("gamedatacrunch.download.requests.get")
+    @mock.patch("requests.get")
     def test_download(self, mock_get):
         dummy_data = {"cached": "20200923", "batch": []}
 
@@ -31,7 +31,7 @@ class TestDownloadMethods(unittest.TestCase):
         self.assertIn("timeout", kwargs)
         self.assertIn("User-Agent", kwargs["headers"])
 
-    @mock.patch("gamedatacrunch.download.requests.get")
+    @mock.patch("requests.get")
     def test_download_raises_on_http_error(self, mock_get):
         mock_response = mock.Mock()
         mock_response.raise_for_status.side_effect = requests.HTTPError("404 Client Error")
