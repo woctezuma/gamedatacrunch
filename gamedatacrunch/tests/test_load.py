@@ -1,4 +1,5 @@
 import copy
+import importlib
 import json
 import tempfile
 import unittest
@@ -6,6 +7,8 @@ from pathlib import Path
 from unittest import mock
 
 import gamedatacrunch
+
+load_module = importlib.import_module("gamedatacrunch.load")
 
 DUMMY_DATA = {
     "cached": "20200923",
@@ -19,7 +22,7 @@ DUMMY_DATA = {
 
 
 class TestLoadMethods(unittest.TestCase):
-    @mock.patch("gamedatacrunch.load.download")
+    @mock.patch.object(load_module, "download")
     def test_load_downloads_and_caches(self, mock_download):
         mock_download.return_value = copy.deepcopy(DUMMY_DATA)
 
@@ -44,7 +47,7 @@ class TestLoadMethods(unittest.TestCase):
         self.assertNotIn("cached", data)
         self.assertEqual(len(data), 2)
 
-    @mock.patch("gamedatacrunch.load.download")
+    @mock.patch.object(load_module, "download")
     def test_load_does_not_cache_empty_download(self, mock_download):
         mock_download.return_value = None
 
@@ -56,7 +59,7 @@ class TestLoadMethods(unittest.TestCase):
 
             self.assertFalse(Path(file_name).exists())
 
-    @mock.patch("gamedatacrunch.load.download")
+    @mock.patch.object(load_module, "download")
     def test_load_app_ids(self, mock_download):
         mock_download.return_value = copy.deepcopy(DUMMY_DATA)
 
