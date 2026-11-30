@@ -16,10 +16,13 @@ def load(file_name=None, url=None):
     except FileNotFoundError:
         data = download(url=url)
 
+        if data is None:
+            raise RuntimeError(f"Download returned no data (url={url})")
+
         with Path(file_name).open("w", encoding="utf8") as f:
             json.dump(data, f)
 
-    del data["cached"]
+    data.pop("cached", None)
 
     return data
 
@@ -29,7 +32,7 @@ def load_app_ids(file_name=None, url=None, verbose=True):
 
     app_ids = [int(app["i"]) for app_batch in data.values() for app in app_batch]
 
-    app_ids = sorted(app_ids, key=int)
+    app_ids = sorted(app_ids)
 
     if verbose:
         print(f"#appIDs = {len(app_ids)}")

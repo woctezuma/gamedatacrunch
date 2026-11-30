@@ -18,8 +18,6 @@ setuptools.setup(
     install_requires=[
         'requests',
     ],
-    test_suite='nose.collector',
-    tests_require=['nose'],
     classifiers=[
         'Development Status :: 2 - Pre-Alpha',
         'Topic :: Games/Entertainment',
