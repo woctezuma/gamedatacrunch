@@ -1,3 +1,5 @@
+__version__ = "0.0.3"
+
 from .compatibility import convert_app_dict, load_as_steamspy_api, load_as_steam_api
 from .download import get_api_url, get_api_endpoint, download
 from .load import load, load_app_ids

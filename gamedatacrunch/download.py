@@ -1,5 +1,8 @@
 import requests
 
+DEFAULT_TIMEOUT = 30
+USER_AGENT = "gamedatacrunch (https://github.com/woctezuma/gamedatacrunch)"
+
 
 def get_api_url():
     api_url = "https://www.gamedatacrunch.com"
@@ -13,13 +16,16 @@ def get_api_endpoint():
     return api_endpoint
 
 
-def download(url=None):
+def download(url=None, timeout=DEFAULT_TIMEOUT):
     if url is None:
         url = get_api_url() + get_api_endpoint()
 
-    response = requests.get(url=url)
+    headers = {"User-Agent": USER_AGENT}
 
-    data = response.json() if response.ok else None
+    response = requests.get(url=url, headers=headers, timeout=timeout)
+    response.raise_for_status()
+
+    data = response.json()
 
     return data
 
