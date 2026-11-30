@@ -1,12 +1,15 @@
 import unittest
+from unittest import mock
 
 import gamedatacrunch
 
 
 class TestUtilsMethods(unittest.TestCase):
-    def test_get_data_folder(self):
+    @mock.patch("gamedatacrunch.utils.Path.mkdir")
+    def test_get_data_folder(self, mock_mkdir):
         data_folder = gamedatacrunch.get_data_folder()
         self.assertEqual(data_folder, "data/")
+        mock_mkdir.assert_called_once_with(exist_ok=True, parents=True)
 
     def test_get_current_day_as_str(self):
         dummy_day_as_str = "20200923"

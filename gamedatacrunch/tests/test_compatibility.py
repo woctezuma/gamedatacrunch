@@ -1,4 +1,5 @@
 import unittest
+from unittest import mock
 
 import gamedatacrunch
 
@@ -24,6 +25,15 @@ class TestCompatibilityMethods(unittest.TestCase):
 
         return gdc_app
 
+    def get_dummy_gdc_data(self):
+        gdc_data = {}
+        gdc_data["batch"] = [
+            self.get_dummy_gdc_app(),
+            {"i": 10, "n": "Counter-Strike", "s": "counter_strike"},
+        ]
+
+        return gdc_data
+
     def test_convert_app_dict(self):
         gdc_app = self.get_dummy_gdc_app()
 
@@ -32,17 +42,26 @@ class TestCompatibilityMethods(unittest.TestCase):
         self.assertEqual(app["name"], self.get_dummy_app_name())
         self.assertEqual(app["slug"], self.get_dummy_app_slug())
 
-    def test_load_as_steam_api(self):
+    @mock.patch("gamedatacrunch.compatibility.load")
+    def test_load_as_steam_api(self, mock_load):
+        mock_load.return_value = self.get_dummy_gdc_data()
+
         data = gamedatacrunch.load_as_steam_api()
         self.assertIn("applist", data.keys())
         self.assertIn("apps", data["applist"])
-        self.assertGreater(len(data["applist"]["apps"]), 0)
+        self.assertEqual(len(data["applist"]["apps"]), 2)
 
-    def test_load_as_steamspy_api(self):
+    @mock.patch("gamedatacrunch.compatibility.load")
+    def test_load_as_steamspy_api(self, mock_load):
+        mock_load.return_value = self.get_dummy_gdc_data()
+
         data = gamedatacrunch.load_as_steamspy_api()
-        self.assertGreater(len(data), 0)
+        self.assertEqual(len(data), 2)
 
-    def test_check_app_as_steam_api(self):
+    @mock.patch("gamedatacrunch.compatibility.load")
+    def test_check_app_as_steam_api(self, mock_load):
+        mock_load.return_value = self.get_dummy_gdc_data()
+
         data = gamedatacrunch.load_as_steam_api(include_slug=True)
 
         # Reference: https://stackoverflow.com/a/9542768
@@ -57,7 +76,10 @@ class TestCompatibilityMethods(unittest.TestCase):
         self.assertEqual(app["name"], self.get_dummy_app_name())
         self.assertEqual(app["slug"], self.get_dummy_app_slug())
 
-    def test_check_app_as_steamsy_api(self):
+    @mock.patch("gamedatacrunch.compatibility.load")
+    def test_check_app_as_steamsy_api(self, mock_load):
+        mock_load.return_value = self.get_dummy_gdc_data()
+
         data = gamedatacrunch.load_as_steamspy_api(include_slug=True)
 
         app = data[str(self.get_dummy_app_id())]
