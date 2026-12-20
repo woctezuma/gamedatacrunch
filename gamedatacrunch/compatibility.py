@@ -4,13 +4,12 @@ from gamedatacrunch.load import load
 def convert_app_dict(app, include_slug=False):
     app_id = int(app["i"])
     app_name = app["n"]
-    app_slug = app["s"]
 
     app_dict = {}
     app_dict["appid"] = app_id
     app_dict["name"] = app_name
     if include_slug:
-        app_dict["slug"] = app_slug
+        app_dict["slug"] = app["s"]
 
     return app_dict
 

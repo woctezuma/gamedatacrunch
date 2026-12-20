@@ -42,6 +42,14 @@ class TestCompatibilityMethods(unittest.TestCase):
         self.assertEqual(app["name"], self.get_dummy_app_name())
         self.assertEqual(app["slug"], self.get_dummy_app_slug())
 
+    def test_convert_app_dict_without_slug(self):
+        gdc_app = {"i": 730, "n": "Counter-Strike: Global Offensive"}
+
+        app = gamedatacrunch.convert_app_dict(gdc_app, include_slug=False)
+        self.assertEqual(app["appid"], self.get_dummy_app_id())
+        self.assertEqual(app["name"], self.get_dummy_app_name())
+        self.assertNotIn("slug", app)
+
     @mock.patch("gamedatacrunch.compatibility.load")
     def test_load_as_steam_api(self, mock_load):
         mock_load.return_value = self.get_dummy_gdc_data()

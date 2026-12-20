@@ -60,6 +60,20 @@ class TestLoadMethods(unittest.TestCase):
             self.assertFalse(Path(file_name).exists())
 
     @mock.patch.object(load_module, "download")
+    def test_load_creates_missing_parent_directories(self, mock_download):
+        mock_download.return_value = copy.deepcopy(DUMMY_DATA)
+
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            file_name = str(Path(tmp_dir) / "nested" / "dir" / "gamedatacrunch.json")
+
+            data = gamedatacrunch.load(file_name=file_name)
+
+            self.assertTrue(Path(file_name).exists())
+
+        self.assertNotIn("cached", data)
+        self.assertEqual(len(data), 2)
+
+    @mock.patch.object(load_module, "download")
     def test_load_app_ids(self, mock_download):
         mock_download.return_value = copy.deepcopy(DUMMY_DATA)
 
