@@ -19,6 +19,8 @@ def load(file_name=None, url=None):
         if data is None:
             raise RuntimeError(f"Download returned no data (url={url})")
 
+        Path(file_name).parent.mkdir(exist_ok=True, parents=True)
+
         with Path(file_name).open("w", encoding="utf8") as f:
             json.dump(data, f)
 
